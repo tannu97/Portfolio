@@ -61,17 +61,15 @@ export default function Navbar() {
   }, []);
 
   const scrollTo = (id) => {
-    const element =
-      document.getElementById(id);
+  setOpen(false);
 
+  setTimeout(() => {
+    const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-      });
+      element.scrollIntoView({ behavior: "smooth" });
     }
-
-    setOpen(false);
-  };
+  }, 300);
+};
 
   return (
     <motion.nav

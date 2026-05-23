@@ -32,9 +32,6 @@ export default function Hero() {
             <button onClick={() => scrollTo("projects")} className="btn-primary px-6">
               View projects <ArrowRight size={18} />
             </button>
-            <a href={personalInfo.resumeLink} className="btn-outline px-6">
-              Download CV <Download size={18} />
-            </a>
           </div>
 
           <div className="mt-10 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4">
