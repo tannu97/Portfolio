@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #17202a;
+  --muted: #667085;
+  --line: #dbe5e3;
+  --paper: #f8fbf8;
+  --mist: #edf6f4;
+  --sage: #88a89b;
+  --teal: #177e89;
+  --coral: #ef7b6d;
+  --gold: #d4a017;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(239, 123, 109, 0.16), transparent 28rem),
+    radial-gradient(circle at 92% 18%, rgba(23, 126, 137, 0.13), transparent 30rem),
+    linear-gradient(135deg, #fbf7ef 0%, #f4fbf9 45%, #fffdf7 100%);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+button, a, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef6f3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9bb9af;
+  border: 3px solid #eef6f3;
+  border-radius: 999px;
+}
+
+.noise-bg {
+  position: relative;
+  min-height: 100vh;
+}
+
+.noise-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(23, 126, 137, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 126, 137, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-accent {
+  font-family: "Space Grotesk", Inter, sans-serif;
+}
+
+.section-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.section-pad {
+  padding: 96px 0;
+}
+
+.section-kicker {
+  color: var(--teal);
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin-top: 10px;
+  color: #17202a;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 4.9rem);
+  line-height: 0.96;
+  letter-spacing: 0;
+}
+
+.section-copy {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.glass,
+.glass-card,
+.soft-panel {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(166, 190, 184, 0.58);
+  box-shadow: 0 22px 70px rgba(34, 68, 63, 0.1);
+  backdrop-filter: blur(22px);
+}
+
+.soft-panel {
+  border-radius: 8px;
+}
+
+.surface-3d {
+  position: relative;
+  border-radius: 8px;
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(.2,.7,.2,1), box-shadow 360ms ease, border-color 360ms ease;
+}
+
+.surface-3d::after {
+  content: "";
+  position: absolute;
+  inset: 12px -10px -12px 10px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(23, 126, 137, 0.18), rgba(239, 123, 109, 0.14));
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+
+.surface-3d:hover {
+  border-color: rgba(23, 126, 137, 0.42);
+  box-shadow: 0 34px 90px rgba(34, 68, 63, 0.16);
+  transform: perspective(900px) rotateX(5deg) rotateY(-7deg) translateY(-8px) translateZ(18px);
+}
+
+.surface-3d:hover::after {
+  opacity: 1;
+}
+
+.spin-object {
+  animation: axisSpin 14s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.scroll-float {
+  animation: scrollFloat 7s ease-in-out infinite;
+}
+
+.magnetic-card {
+  transform-style: preserve-3d;
+}
+
+.icon-box {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--teal);
+  background: #eef7f4;
+  border: 1px solid #cee4dc;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid #10646d;
+  color: #fff;
+  background: linear-gradient(135deg, #177e89, #0f626b);
+  box-shadow: 0 16px 34px rgba(23, 126, 137, 0.22);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px rgba(23, 126, 137, 0.28);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: 8px;
+  color: #174d52;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid #bed7d1;
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: #177e89;
+  background: #fff;
+}
+
+.nav-link {
+  position: relative;
+  color: #46535c;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--coral);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--coral), var(--gold));
+}
+
+.cursor-glow,
+.cursor-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+}
+
+.cursor-glow {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(23, 126, 137, 0.45);
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(23, 126, 137, 0.35);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+@media (pointer: fine) {
+  .cursor-glow,
+  .cursor-ring {
+    display: block;
+  }
+}
+
+@keyframes axisSpin {
+  0% { transform: rotateX(10deg) rotateY(0deg) rotateZ(-5deg); }
+  100% { transform: rotateX(10deg) rotateY(360deg) rotateZ(-5deg); }
+}
+
+@keyframes scrollFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg); }
+  50% { transform: translate3d(0, -18px, 24px) rotateX(8deg); }
+}
+
+@media (max-width: 768px) {
+  .section-pad {
+    padding: 72px 0;
+  }
+
+  .surface-3d:hover {
+    transform: translateY(-5px);
+  }
+}
